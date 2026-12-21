@@ -69,7 +69,13 @@ const SocialIcons = () => {
           </a>
         </span>
       </div>
-      <a className="resume-button" href="#">
+      <a
+        className="resume-button"
+        href="/resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open Vince Darryl Mariano's resume"
+      >
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />
