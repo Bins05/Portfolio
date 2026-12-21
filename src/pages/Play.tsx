@@ -47,7 +47,7 @@ Profile:
 - Interests: programming, web development, mobile development, emerging technologies, and creative digital work.
 - Core tools: C++, Java, Python, HTML, CSS, JavaScript, React, and Flutter.
 - Public GitHub: github.com/Bins05.
-- Experience: QA Intern at Highly Succeed Inc.; hackathon participant; and student organization member at FEU Tech.
+- Experience: QA Intern at Highly Succeed Inc.; hackathon participant; and member of the ACM Organization at FEU Tech.
 
 Portfolio projects:
 - RedxChess: the chess experience on this page, backed by a high-performance engine described on the site as 3640 ELO.
@@ -79,7 +79,7 @@ const getOfflineReply = (question: string) => {
     return "Vince works with C++, Java, Python, HTML, CSS, JavaScript, and Flutter. He is especially interested in web and mobile development.";
   }
   if (normalized.includes("experience") || normalized.includes("intern") || normalized.includes("highly succeed") || normalized.includes("hackathon") || normalized.includes("organization")) {
-    return "Vince is a QA Intern at Highly Succeed Inc. He also joins hackathons and innovation challenges and participates in FEU Tech school organizations.";
+    return "Vince is a QA Intern at Highly Succeed Inc. He also joins hackathons and innovation challenges and is a member of the ACM Organization at FEU Tech.";
   }
   if (normalized.includes("contact") || normalized.includes("email") || normalized.includes("github")) {
     return "You can contact Vince at marianovince03@gmail.com, visit github.com/Bins05, or follow darryl_mriano on Instagram.";

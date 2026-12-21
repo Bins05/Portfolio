@@ -60,7 +60,7 @@ export const config = {
         },
         {
             position: "Student Organization Member",
-            company: "FEU Tech School Organizations",
+            company: "ACM Organization",
             period: "Present",
             location: "Philippines",
             description: "Engaging with school organizations and peer communities at FEU Tech to learn, collaborate, and contribute to student activities.",

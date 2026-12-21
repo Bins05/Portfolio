@@ -13,7 +13,7 @@ const fallbackReply = (messages) => {
         return "Vince works with C++, Java, Python, HTML, CSS, JavaScript, and Flutter. He is especially interested in web and mobile development.";
     }
     if (question.includes('experience') || question.includes('intern') || question.includes('highly succeed') || question.includes('hackathon') || question.includes('organization')) {
-        return "Vince is a QA Intern at Highly Succeed Inc. He also joins hackathons and innovation challenges and participates in FEU Tech school organizations.";
+        return "Vince is a QA Intern at Highly Succeed Inc. He also joins hackathons and innovation challenges and is a member of the ACM Organization at FEU Tech.";
     }
     if (question.includes('contact') || question.includes('email') || question.includes('github')) {
         return "You can contact Vince at marianovince03@gmail.com, visit github.com/Bins05, or follow darryl_mriano on Instagram.";
