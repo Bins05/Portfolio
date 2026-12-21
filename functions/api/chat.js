@@ -4,6 +4,26 @@
 
 const MODEL = 'openai/gpt-oss-20b'; // keep in sync with /api/chat.js
 
+const fallbackReply = (messages) => {
+    const question = String(messages.at(-1)?.content || '').toLowerCase();
+    if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(question)) {
+        return "Hi! I'm Vince's portfolio assistant. Ask me about his skills, projects, experience, or contact details.";
+    }
+    if (question.includes('skill') || question.includes('technology') || question.includes('stack')) {
+        return "Vince works with C++, Java, Python, HTML, CSS, JavaScript, and Flutter. He is especially interested in web and mobile development.";
+    }
+    if (question.includes('experience') || question.includes('intern') || question.includes('highly succeed')) {
+        return "Vince is a QA Intern at Highly Succeed Inc., where he supports testing, bug reporting, and validation of product behavior.";
+    }
+    if (question.includes('contact') || question.includes('email') || question.includes('github')) {
+        return "You can contact Vince at marianovince03@gmail.com, visit github.com/Bins05, or follow darryl_mriano on Instagram.";
+    }
+    if (question.includes('project') || question.includes('portfolio')) {
+        return "Vince is building web and mobile application projects while exploring emerging technologies. His RedxChess experience is also available on the Play page.";
+    }
+    return "I'm Vince's portfolio assistant. Ask me about Vince's skills, experience, projects, or how to contact him.";
+};
+
 const json = (body, status = 200) =>
     new Response(JSON.stringify(body), {
         status,
@@ -25,11 +45,15 @@ export async function onRequest({ request, env }) {
     const { messages } = body;
     const apiKey = env.GROQ_API_KEY;
 
-    if (!apiKey) {
-        return json({ error: 'Server configuration error: Missing API Key' }, 500);
-    }
     if (!Array.isArray(messages) || messages.length === 0) {
         return json({ error: 'Messages must be a non-empty array' }, 400);
+    }
+
+    if (!apiKey) {
+        return json({
+            choices: [{ message: { role: 'assistant', content: fallbackReply(messages) } }],
+            fallback: true
+        });
     }
 
     try {

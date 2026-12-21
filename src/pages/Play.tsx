@@ -68,6 +68,27 @@ Conversation rules:
 8. Use occasional light emoji, but do not overdo it.
 9. If the user sends a greeting or small talk, reply in 1-2 short sentences and do not dump profile details unless asked.`;
 
+const getOfflineReply = (question: string) => {
+  const normalized = question.toLowerCase();
+
+  if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(normalized)) {
+    return "Hi! I'm Vince's portfolio assistant. Ask me about his skills, projects, experience, or contact details.";
+  }
+  if (normalized.includes("skill") || normalized.includes("technology") || normalized.includes("stack")) {
+    return "Vince works with C++, Java, Python, HTML, CSS, JavaScript, and Flutter. He is especially interested in web and mobile development.";
+  }
+  if (normalized.includes("experience") || normalized.includes("intern") || normalized.includes("highly succeed")) {
+    return "Vince is a QA Intern at Highly Succeed Inc., where he supports testing, bug reporting, and validation of product behavior.";
+  }
+  if (normalized.includes("contact") || normalized.includes("email") || normalized.includes("github")) {
+    return "You can contact Vince at marianovince03@gmail.com, visit github.com/Bins05, or follow darryl_mriano on Instagram.";
+  }
+  if (normalized.includes("project") || normalized.includes("portfolio")) {
+    return "Vince is building web and mobile application projects while exploring emerging technologies. His RedxChess experience is also available on the Play page.";
+  }
+  return "I'm Vince's portfolio assistant. Ask me about Vince's skills, experience, projects, or how to contact him.";
+};
+
 const Play = () => {
   const [game, setGame] = useState(new Chess());
   const [selectedSquare, setSelectedSquare] = useState<Square | null>(null);
@@ -224,7 +245,9 @@ const Play = () => {
   const sendMessage = async () => {
     if (!chatInput.trim()) return;
 
-    const userMessage: ChatMessage = { role: 'user', content: chatInput };
+    const question = chatInput.trim();
+
+    const userMessage: ChatMessage = { role: 'user', content: question };
     setChatMessages(prev => [...prev, userMessage]);
     setChatInput('');
     setIsTyping(true);
@@ -236,7 +259,7 @@ const Play = () => {
           role: m.role,
           content: m.content
         })),
-        { role: 'user', content: chatInput }
+        { role: 'user', content: question }
       ];
 
       const response = await fetch('/api/chat', {
@@ -264,7 +287,7 @@ const Play = () => {
       console.error('Chat error:', error);
       const errorMessage: ChatMessage = {
         role: 'assistant',
-        content: 'Sorry, having some connection issues. Try again? 😅'
+        content: getOfflineReply(question)
       };
       setChatMessages(prev => [...prev, errorMessage]);
     } finally {
