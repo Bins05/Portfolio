@@ -21,7 +21,6 @@ const Landing = ({ children }: PropsWithChildren) => {
             </h1>
           </div>
           <div className="landing-info">
-            <h3>A</h3>
             <h2 className="landing-info-h2">
               <div className="landing-h2-1">Software</div>
             </h2>
@@ -35,7 +34,7 @@ const Landing = ({ children }: PropsWithChildren) => {
           {/* Mobile photo - shows only on mobile when 3D character is hidden */}
           <div className="mobile-photo">
             <img
-              src="/images/placeholder.webp"
+              src="/images/vince-about.jpg"
               alt="Vince Darryl Mariano"
               loading="eager"
               fetchPriority="high"

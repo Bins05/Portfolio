@@ -1,0 +1,564 @@
+/* Shared responsive rules for phones and tablets. Desktop styling remains
+   unchanged above 1024px. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  min-width: 320px;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+@media only screen and (max-width: 1024px) {
+  :root {
+    --mobile-gutter: clamp(16px, 4vw, 32px);
+  }
+
+  body {
+    height: auto;
+    min-height: 100svh;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    touch-action: manipulation;
+  }
+
+  .container-main,
+  .main-body,
+  .section-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .header {
+    width: calc(100% - (var(--mobile-gutter) * 2));
+    max-width: none;
+    margin-bottom: 0;
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: 16px;
+  }
+
+  .navbar-connect {
+    display: none;
+  }
+
+  .header ul {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(14px, 3.5vw, 32px);
+  }
+
+  .landing-section {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 100svh;
+    padding: 0 var(--mobile-gutter) 48px;
+    overflow: hidden;
+  }
+
+  .landing-container {
+    width: 100%;
+    max-width: 760px;
+    min-height: 100svh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .landing-intro {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    order: 1;
+    width: 100%;
+    padding-top: clamp(92px, 13svh, 132px);
+    margin: 0 0 clamp(16px, 3vw, 28px);
+    text-align: center;
+  }
+
+  .landing-intro h2 {
+    font-size: clamp(18px, 3vw, 27px);
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+  }
+
+  .landing-intro h1 {
+    font-size: clamp(32px, 5.2vw, 54px) !important;
+    line-height: 0.98 !important;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-photo {
+    display: block;
+    order: 2;
+    width: clamp(220px, 52vw, 420px);
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: 24px;
+    overflow: hidden;
+    filter: drop-shadow(0 18px 40px rgba(194, 164, 255, 0.24));
+  }
+
+  .mobile-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+
+  .character-model {
+    display: none !important;
+  }
+
+  .landing-info {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    order: 3;
+    width: 100%;
+    margin: clamp(18px, 4vw, 34px) 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+  }
+
+  .landing-info h2,
+  h2.landing-info-h2,
+  .landing-engineer,
+  .landing-student {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    transform: none !important;
+    white-space: normal !important;
+    font-size: clamp(34px, 6.2vw, 64px) !important;
+    line-height: 0.98 !important;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  .landing-h2-1,
+  .landing-h2-engineer,
+  .landing-h2-info {
+    position: static !important;
+    display: block;
+    white-space: normal !important;
+  }
+
+  .landing-info-h2::after {
+    display: none;
+  }
+
+  .landing-student {
+    color: #eae5ec;
+    margin-top: 6px !important;
+  }
+
+  .landing-circle2 {
+    display: none;
+  }
+
+  .about-section {
+    width: calc(100% - (var(--mobile-gutter) * 2));
+    max-width: 760px;
+    min-height: 0;
+    height: auto;
+    padding: 80px 0;
+    gap: clamp(28px, 5vw, 48px);
+  }
+
+  .about-photo-wrap {
+    width: min(100%, 420px);
+  }
+
+  .about-me {
+    width: 100%;
+    max-width: 760px;
+    padding: 0;
+    transform: none;
+  }
+
+  .about-me h3 {
+    font-size: clamp(18px, 3vw, 26px);
+    letter-spacing: clamp(3px, 0.8vw, 7px);
+  }
+
+  .about-me p {
+    font-size: clamp(20px, 3.6vw, 34px);
+    line-height: 1.18;
+  }
+
+  .whatIDO {
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    min-height: 0;
+    padding: 84px var(--mobile-gutter);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 34px;
+  }
+
+  .what-box,
+  .what-box:first-child,
+  .what-box:last-child {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    justify-content: center;
+  }
+
+  .what-box h2 {
+    margin: 0;
+    font-size: clamp(48px, 9vw, 82px);
+    line-height: 0.9;
+  }
+
+  .what-box-in {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .what-border2 {
+    display: none;
+  }
+
+  .what-content,
+  .what-noTouch:hover,
+  .what-content-active,
+  .what-noTouch:hover ~ .what-content,
+  .what-box-in:hover .what-noTouch:not(:hover),
+  .what-content.what-sibling {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .what-content h3 {
+    font-size: clamp(24px, 5vw, 36px);
+    line-height: 1.05;
+  }
+
+  .what-content p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .what-content h5,
+  .what-content-flex {
+    opacity: 1;
+  }
+
+  .career-section {
+    width: calc(100% - (var(--mobile-gutter) * 2));
+    max-width: 760px;
+    padding: 84px 0;
+    margin-bottom: 0;
+  }
+
+  .career-container {
+    width: 100%;
+  }
+
+  .career-section h2 {
+    margin: 0 0 56px;
+    font-size: clamp(42px, 7vw, 66px);
+    line-height: 0.98;
+  }
+
+  .career-info-box {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+
+  .career-info-in,
+  .career-info-box p {
+    width: 100%;
+    padding-left: 28px;
+    box-sizing: border-box;
+  }
+
+  .career-info-in {
+    gap: 20px;
+  }
+
+  .career-info h3 {
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1;
+  }
+
+  .career-info h4 {
+    width: auto;
+    max-width: 70%;
+    font-size: clamp(20px, 3.5vw, 30px);
+    line-height: 1.05;
+  }
+
+  .career-info h5 {
+    font-size: clamp(15px, 2.4vw, 20px);
+  }
+
+  .career-timeline {
+    left: 6px;
+  }
+
+  .work-section {
+    height: auto;
+    min-height: 0;
+    padding: 72px 0 0;
+  }
+
+  .work-container {
+    width: calc(100% - (var(--mobile-gutter) * 2));
+    max-width: 760px;
+    height: auto;
+  }
+
+  .work-section h2 {
+    margin: 0 0 28px;
+    font-size: clamp(42px, 7vw, 66px);
+    line-height: 0.98;
+  }
+
+  .work-flex {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .work-box,
+  .work-flex .work-box:nth-child(even) {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 32px 0;
+    border-right: none;
+    border-bottom: 1px solid #363636;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .work-title h3 {
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1;
+  }
+
+  .work-image img {
+    width: 100%;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .work-box-cta {
+    min-height: 260px;
+    border-bottom: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .techstack-new {
+    min-height: 0;
+    padding: 96px var(--mobile-gutter);
+  }
+
+  .techstack-content {
+    width: 100%;
+    max-width: 760px;
+    padding: 0;
+  }
+
+  .techstack-content h2 {
+    margin-bottom: 36px;
+    font-size: clamp(42px, 7vw, 70px);
+    line-height: 1;
+  }
+
+  .techstack-pyramid {
+    gap: 10px;
+  }
+
+  .techstack-row {
+    gap: 8px;
+  }
+
+  .contact-section {
+    width: calc(100% - (var(--mobile-gutter) * 2));
+    max-width: 760px;
+    min-height: 0;
+    margin-top: 0;
+    padding: 80px 0 max(80px, env(safe-area-inset-bottom));
+  }
+
+  .contact-section h3 {
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1;
+  }
+
+  .contact-flex {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .social-icons {
+    display: none;
+  }
+
+  .resume-button {
+    position: fixed;
+    right: var(--mobile-gutter);
+    bottom: max(16px, env(safe-area-inset-bottom));
+    transform: none;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 2px;
+    padding: 8px 10px;
+    border: 1px solid rgba(194, 164, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(11, 8, 12, 0.82);
+    backdrop-filter: blur(10px);
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .header {
+    width: calc(100% - 28px);
+  }
+
+  .header ul {
+    gap: 12px;
+    font-size: 11px;
+  }
+
+  .landing-section {
+    padding-bottom: 32px;
+  }
+
+  .landing-intro {
+    padding-top: 84px;
+  }
+
+  .landing-intro h1 {
+    font-size: clamp(30px, 9vw, 42px) !important;
+  }
+
+  .landing-info h2,
+  h2.landing-info-h2,
+  .landing-engineer,
+  .landing-student {
+    font-size: clamp(30px, 9vw, 44px) !important;
+  }
+
+  .about-section,
+  .career-section,
+  .contact-section,
+  .work-container {
+    width: calc(100% - 28px);
+  }
+
+  .about-section,
+  .career-section,
+  .techstack-new,
+  .contact-section {
+    padding-top: 64px;
+  }
+
+  .about-me p {
+    font-size: clamp(18px, 5.2vw, 25px);
+    line-height: 1.3;
+  }
+
+  .whatIDO {
+    padding: 64px 14px;
+  }
+
+  .what-box h2 {
+    font-size: clamp(44px, 15vw, 68px);
+  }
+
+  .what-content,
+  .what-noTouch:hover,
+  .what-content-active,
+  .what-noTouch:hover ~ .what-content,
+  .what-box-in:hover .what-noTouch:not(:hover),
+  .what-content.what-sibling {
+    padding: 20px;
+  }
+
+  .what-content h3 {
+    font-size: clamp(23px, 8vw, 32px);
+  }
+
+  .career-section h2,
+  .work-section h2,
+  .techstack-content h2 {
+    font-size: clamp(38px, 12vw, 54px);
+  }
+
+  .career-info-in,
+  .career-info-box p {
+    padding-left: 22px;
+  }
+
+  .work-box,
+  .work-flex .work-box:nth-child(even) {
+    padding: 28px 0;
+  }
+
+  .techstack-row {
+    gap: 6px;
+  }
+
+  .techstack-item {
+    width: 42px;
+    height: 54px;
+    padding: 5px;
+  }
+
+  .techstack-item img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .techstack-item span {
+    font-size: 7px;
+    max-width: 40px;
+  }
+}

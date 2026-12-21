@@ -10,8 +10,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Work = () => {
   useEffect(() => {
-    // Disable pinning on mobile to allow scrolling
-    if (window.innerWidth <= 768) return;
+    // Disable horizontal pinning on phones and tablets so work cards remain
+    // readable and naturally scroll vertically on touch devices.
+    if (window.innerWidth <= 1024) return;
 
     let translateX: number = 0;
 
