@@ -45,7 +45,7 @@ Profile:
 - Bio: "Just wanna learn upto infinity."
 - Languages: Bengali and English.
 - Interests: programming, web development, mobile development, emerging technologies, and creative digital work.
-- Core tools: C++, Java, Python, HTML, CSS, JavaScript, and Flutter.
+- Core tools: C++, Java, Python, HTML, CSS, JavaScript, React, and Flutter.
 - Public GitHub: github.com/Bins05.
 
 Portfolio projects:

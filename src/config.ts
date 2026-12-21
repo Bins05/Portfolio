@@ -28,7 +28,7 @@ export const config = {
                 "Exploring emerging technologies",
                 "Continuously improving through hands-on practice"
             ],
-            technologies: ["C++", "Java", "Python", "HTML", "CSS", "JavaScript", "Flutter"]
+            technologies: ["C++", "Java", "Python", "HTML", "CSS", "JavaScript", "React", "Flutter"]
         },
         {
             position: "QA Intern",
@@ -71,7 +71,7 @@ export const config = {
             title: "WEB & MOBILE DEVELOPMENT",
             description: "Creating useful, responsive, and engaging applications",
             details: "I build web and mobile application experiences with a focus on clean interfaces, thoughtful interactions, and continuous learning.",
-            tools: ["HTML", "CSS", "JavaScript", "Flutter"]
+            tools: ["HTML", "CSS", "JavaScript", "React", "Flutter"]
         }
     }
 };
