@@ -8,8 +8,8 @@ const fallbackReply = (messages) => {
     if (question.includes('skill') || question.includes('technology') || question.includes('stack')) {
         return "Vince works with C++, Java, Python, HTML, CSS, JavaScript, and Flutter. He is especially interested in web and mobile development.";
     }
-    if (question.includes('experience') || question.includes('intern') || question.includes('highly succeed')) {
-        return "Vince is a QA Intern at Highly Succeed Inc., where he supports testing, bug reporting, and validation of product behavior.";
+    if (question.includes('experience') || question.includes('intern') || question.includes('highly succeed') || question.includes('hackathon') || question.includes('organization')) {
+        return "Vince is a QA Intern at Highly Succeed Inc. He also joins hackathons and innovation challenges and participates in FEU Tech school organizations.";
     }
     if (question.includes('contact') || question.includes('email') || question.includes('github')) {
         return "You can contact Vince at marianovince03@gmail.com, visit github.com/Bins05, or follow darryl_mriano on Instagram.";

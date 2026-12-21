@@ -43,6 +43,34 @@ export const config = {
                 "Collaborating with the development team"
             ],
             technologies: ["Quality Assurance", "Manual Testing", "Test Cases", "Bug Reporting"]
+        },
+        {
+            position: "Hackathon Participant",
+            company: "Hackathons & Innovation Challenges",
+            period: "Ongoing",
+            location: "Philippines",
+            description: "Joining collaborative hackathons and innovation challenges to turn ideas into practical software solutions under time constraints.",
+            responsibilities: [
+                "Brainstorming and scoping solution ideas",
+                "Collaborating with teammates",
+                "Building and refining working prototypes",
+                "Presenting solutions and learning from feedback"
+            ],
+            technologies: ["Problem Solving", "Team Collaboration", "Prototyping", "Web Development"]
+        },
+        {
+            position: "Student Organization Member",
+            company: "FEU Tech School Organizations",
+            period: "Present",
+            location: "Philippines",
+            description: "Engaging with school organizations and peer communities at FEU Tech to learn, collaborate, and contribute to student activities.",
+            responsibilities: [
+                "Participating in organization activities",
+                "Collaborating with fellow students",
+                "Supporting school events and initiatives",
+                "Developing communication and teamwork skills"
+            ],
+            technologies: ["Communication", "Teamwork", "Leadership", "Event Coordination"]
         }
     ],
     // Add your project details here when they are ready.
